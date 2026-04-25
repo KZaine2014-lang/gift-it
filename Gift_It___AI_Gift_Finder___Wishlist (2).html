@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/XnKBpXhauAc9DBv3iPPMdlAWN7QDiUTZ/42ecf369-bc7b-451c-a61d-db25e322450a/files/">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gift It — Find the Perfect Gift</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --red:#c0392b;--red2:#e74c3c;--red3:#a93226;
+    --bg:#fdf2f2;--bg2:#ffffff;--bg3:#fbeaea;
+    --text:#1a0a0a;--text2:#5a2a2a;--text3:#b07070;
+    --border:#f0c0c0;--card:#ffffff;
+    --shadow:0 4px 28px rgba(192,57,43,0.10);
+    --shadow-card:0 2px 16px rgba(192,57,43,0.08);
+    --radius:18px;--radius-sm:11px;
+    --gradient:linear-gradient(135deg,#c0392b 0%,#e74c3c 60%,#e55039 100%);
+    --green:#10b981;--orange:#f59e0b;--blue:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;transition:background .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s;}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;position:relative;overflow-x:hidden;}
+  body::before{content:'GIFT IT';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:clamp(80px,18vw,220px);font-weight:900;letter-spacing:.05em;color:rgba(192,57,43,0.055);pointer-events:none;z-index:0;white-space:nowrap;user-select:none;}
+
+  /* NAV */
+  nav{background:var(--gradient);padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(192,57,43,0.35);}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;color:#fff;letter-spacing:-.5px;cursor:pointer;}
+  .nav-logo-sub{font-size:10px;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:2px;text-transform:uppercase;display:block;margin-top:-4px;}
+  .nav-actions{display:flex;gap:8px;align-items:center;}
+  .tabs{display:flex;gap:3px;background:rgba(255,255,255,.15);padding:4px;border-radius:12px;}
+  .tab{padding:7px 16px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:rgba(255,255,255,.75);border:none;background:transparent;display:flex;align-items:center;gap:6px;}
+  .tab:hover{color:#fff;background:rgba(255,255,255,.15);}
+  .tab.active{background:#fff;color:var(--red3);box-shadow:0 2px 10px rgba(0,0,0,.15);}
+  .tab-badge{background:var(--red2);color:#fff;border-radius:999px;font-size:10px;font-weight:800;padding:1px 6px;min-width:18px;text-align:center;}
+  .tab.active .tab-badge{background:var(--red2);}
+
+  main{max-width:920px;margin:0 auto;padding:32px 16px;position:relative;z-index:1;}
+  .page{display:none;}.page.active{display:block;}
+
+  /* HERO */
+  .hero-banner{background:var(--gradient);border-radius:var(--radius);padding:30px 36px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 6px 32px rgba(192,57,43,.25);}
+  .hero-banner::before{content:'GIFT IT';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-size:100px;font-weight:900;color:rgba(255,255,255,.08);pointer-events:none;white-space:nowrap;}
+  .hero-banner h1{font-size:26px;font-weight:900;color:#fff;letter-spacing:-.5px;}
+  .hero-banner p{color:rgba(255,255,255,.85);font-size:14px;margin-top:5px;font-weight:500;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);color:#fff;padding:4px 13px;border-radius:999px;font-size:11px;font-weight:700;margin-top:12px;border:1px solid rgba(255,255,255,.3);}
+
+  /* FORM */
+  .form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);}
+  .section-label{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1.5px;margin:16px 0 14px;display:flex;align-items:center;gap:8px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;}
+  input,select,textarea{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;font-size:14px;color:var(--text);outline:none;font-family:'Inter',inherit;font-weight:500;}
+  input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.1);}
+  input::placeholder,textarea::placeholder{color:var(--text3);}
+  textarea{resize:vertical;min-height:70px;}
+  .slider-row{display:flex;align-items:center;gap:12px;}
+  input[type=range]{flex:1;accent-color:var(--red);cursor:pointer;}
+  .budget-display{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;font-size:22px;min-width:70px;text-align:right;}
+  .interests-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+  .interest-tag{padding:6px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg3);cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);user-select:none;}
+  .interest-tag:hover{border-color:var(--red2);}
+  .interest-tag.selected{background:var(--gradient);border-color:var(--red);color:#fff;box-shadow:0 2px 8px rgba(192,57,43,.25);}
+
+  /* BUTTONS */
+  .btn{padding:12px 24px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:7px;font-family:'Inter',inherit;}
+  .btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 18px rgba(192,57,43,.3);}
+  .btn-primary:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-secondary{background:var(--bg3);color:var(--text2);border:1.5px solid var(--border);}
+  .btn-secondary:hover{background:var(--border);}
+  .btn-surprise{background:linear-gradient(135deg,#d35400,#e74c3c);color:#fff;box-shadow:0 4px 18px rgba(211,84,0,.28);}
+  .btn-surprise:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-sm{padding:7px 15px;font-size:12px;border-radius:9px;}
+  .btn-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+  .divider{height:1px;background:var(--border);margin:20px 0;}
+
+  /* RESULTS */
+  .results-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+  .results-title{font-size:24px;font-weight:900;letter-spacing:-.5px;}
+  .results-sub{color:var(--text2);font-size:13px;margin-top:4px;font-weight:500;}
+  .gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+
+  /* GIFT CARD */
+  .gift-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;animation:fadeUp .4s ease both;}
+  .gift-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient);}
+  .gift-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(192,57,43,.13);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .gift-card:nth-child(2){animation-delay:.04s}.gift-card:nth-child(3){animation-delay:.08s}.gift-card:nth-child(4){animation-delay:.12s}.gift-card:nth-child(5){animation-delay:.16s}.gift-card:nth-child(6){animation-delay:.20s}.gift-card:nth-child(7){animation-delay:.24s}.gift-card:nth-child(8){animation-delay:.28s}
+  .gift-rank{position:absolute;top:14px;right:48px;width:26px;height:26px;background:var(--bg3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text3);border:1px solid var(--border);}
+  .heart-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;background:var(--bg3);border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .heart-btn:hover{background:#fde8e8;border-color:var(--red2);}
+  .heart-btn.wishlisted{background:#fde8e8;border-color:var(--red);color:var(--red);}
+  .gift-emoji{font-size:38px;line-height:1;}
+  .gift-name{font-size:16px;font-weight:800;color:var(--text);line-height:1.3;padding-right:30px;}
+  .gift-reason{font-size:13px;color:var(--text2);line-height:1.65;}
+  .gift-tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .gift-tag-pill{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--bg3);border:1px solid var(--border);color:var(--text3);font-weight:600;}
+  .score-bar{height:3px;background:var(--border);border-radius:999px;overflow:hidden;}
+  .score-fill{height:100%;background:var(--gradient);border-radius:999px;transition:width .7s ease;}
+  .gift-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;}
+  .gift-price{font-size:20px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .gift-buy{padding:7px 14px;background:var(--gradient);border-radius:9px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(192,57,43,.22);}
+  .gift-buy:hover{opacity:.85;transform:translateY(-1px);}
+
+  /* ── WISHLIST PAGE ── */
+  .wishlist-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px;}
+  .wishlist-filter-btn{padding:7px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg3);font-size:12px;font-weight:700;cursor:pointer;color:var(--text2);}
+  .wishlist-filter-btn.active{background:var(--gradient);color:#fff;border-color:var(--red);}
+  .wishlist-sort{padding:7px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;outline:none;}
+  .wishlist-search{flex:1;min-width:160px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);font-size:13px;font-weight:500;color:var(--text);outline:none;}
+  .wishlist-search:focus{border-color:var(--red);}
+  .wishlist-stats{display:flex;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+  .wl-stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 20px;flex:1;min-width:130px;box-shadow:var(--shadow-card);}
+  .wl-stat-val{font-size:26px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .wl-stat-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
+
+  /* WISHLIST ITEM */
+  .wishlist-grid{display:flex;flex-direction:column;gap:14px;}
+  .wl-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-card);display:flex;gap:16px;align-items:flex-start;position:relative;animation:fadeUp .3s ease both;}
+  .wl-item.purchased{opacity:.65;border-style:dashed;}
+  .wl-item.purchased .wl-name{text-decoration:line-through;color:var(--text3);}
+  .wl-item-emoji{font-size:36px;flex-shrink:0;margin-top:2px;}
+  .wl-item-body{flex:1;min-width:0;}
+  .wl-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+  .wl-name{font-size:16px;font-weight:800;color:var(--text);}
+  .wl-price{font-size:16px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+  .wl-reason{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6;}
+  .wl-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  .wl-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid;display:inline-flex;align-items:center;gap:4px;}
+  .wl-badge.priority-high{color:#c0392b;border-color:#f0c0c0;background:#fdf2f2;}
+  .wl-badge.priority-med{color:#d35400;border-color:#fddcb5;background:#fef8f0;}
+  .wl-badge.priority-low{color:#27ae60;border-color:#c3e6cb;background:#f0fdf4;}
+  .wl-badge.status-bought{color:#27ae60;border-color:#c3e6cb;background:#f0fdf4;}
+  .wl-badge.status-pending{color:#f59e0b;border-color:#fde68a;background:#fffbeb;}
+  .wl-badge.occasion-tag{color:var(--text3);border-color:var(--border);background:var(--bg3);}
+  .wl-note{margin-top:10px;font-size:13px;color:var(--text2);background:var(--bg3);border-radius:9px;padding:8px 12px;border:1px solid var(--border);line-height:1.5;font-style:italic;}
+  .wl-note:empty{display:none;}
+  .wl-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+
+  /* NOTE EDITOR */
+  .note-editor{display:none;margin-top:10px;}
+  .note-editor.open{display:block;}
+  .note-editor textarea{width:100%;font-size:13px;padding:9px 12px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text);font-family:'Inter',inherit;min-height:60px;resize:vertical;}
+  .note-editor textarea:focus{border-color:var(--red);}
+  .note-editor-actions{display:flex;gap:7px;margin-top:7px;}
+
+  /* PRIORITY PICKER */
+  .priority-picker{display:none;gap:7px;margin-top:8px;flex-wrap:wrap;}
+  .priority-picker.open{display:flex;}
+  .pri-opt{padding:5px 13px;border-radius:999px;border:1.5px solid var(--border);font-size:12px;font-weight:700;cursor:pointer;background:var(--bg3);}
+  .pri-opt:hover,.pri-opt.active{border-color:var(--red);background:var(--gradient);color:#fff;}
+
+  /* ADD CUSTOM GIFT */
+  .add-custom-card{background:var(--card);border:2px dashed var(--border);border-radius:var(--radius);padding:24px;box-shadow:none;text-align:center;cursor:pointer;color:var(--text3);}
+  .add-custom-card:hover{border-color:var(--red2);color:var(--red2);}
+  .custom-form{display:none;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+  .custom-form.open{display:block;}
+
+  /* SHARE MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--card);border-radius:var(--radius);padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;}
+  .modal h2{font-size:20px;font-weight:900;margin-bottom:8px;}
+  .modal p{font-size:14px;color:var(--text2);margin-bottom:20px;}
+  .share-link-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;font-family:monospace;word-break:break-all;color:var(--text2);margin-bottom:16px;}
+  .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--text3);}
+
+  /* PROFILES */
+  .profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;}
+  .profile-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);}
+  .profile-card:hover{border-color:var(--red2);transform:translateY(-2px);}
+  .profile-avatar{font-size:36px;margin-bottom:10px;}
+  .profile-name{font-size:15px;font-weight:800;color:var(--text);}
+  .profile-meta{font-size:12px;color:var(--text2);margin-top:4px;font-weight:500;}
+  .profile-actions{display:flex;gap:7px;margin-top:12px;}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text2);}
+  .page-title{font-size:24px;font-weight:900;letter-spacing:-.3px;}
+  .page-sub{color:var(--text2);font-size:14px;margin-top:5px;}
+
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr}.gift-grid{grid-template-columns:1fr}.results-header{flex-direction:column}.wl-item{flex-direction:column}.wl-stat{min-width:120px} nav{padding:0 14px}}
+</style>
+</head>
+<body>
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>🔗 Share Your Wishlist</h2>
+    <p>Copy this link and send it to anyone — they can view all your saved gifts!</p>
+    <div class="share-link-box" id="shareLink"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="copyShareLink()">📋 Copy Link</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('form')">
+    <span>🎁</span>
+    <div>Gift It<span class="nav-logo-sub">Smart Gift Finder</span></div>
+  </div>
+  <div class="nav-actions">
+    <div class="tabs">
+      <button class="tab active" onclick="showPage('form')">New Gift</button>
+      <button class="tab" onclick="showPage('profiles')">Profiles</button>
+      <button class="tab" id="wishlistTab" onclick="showPage('wishlist')">
+        ❤️ Wishlist <span class="tab-badge" id="wishlistBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ── FORM PAGE ── -->
+  <div class="page active" id="page-form">
+    <div class="hero-banner">
+      <h1>Find the Perfect Gift ✨</h1>
+      <p>Tell us about the person — we'll match the ideal gift to their personality, interests & budget.</p>
+      <span class="hero-badge">✅ 100% Free &nbsp;·&nbsp; Instant Results &nbsp;·&nbsp; Save to Wishlist</span>
+    </div>
+    <div class="form-card">
+      <div class="section-label">👤 About the Person</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Recipient Name</label><input type="text" id="recipientName" placeholder="e.g. Alex (optional)"/></div>
+        <div class="form-group"><label>Age</label><input type="number" id="age" placeholder="e.g. 28" min="1" max="120"/></div>
+        <div class="form-group"><label>Gender</label>
+          <select id="gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Non-binary</option></select>
+        </div>
+        <div class="form-group"><label>Your Relationship</label>
+          <select id="relationship"><option value="">Select relationship...</option><option>Friend</option><option>Partner / Significant Other</option><option>Parent</option><option>Sibling</option><option>Child</option><option>Coworker</option><option>Boss</option><option>Grandparent</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Occasion</label>
+          <select id="occasion"><option value="">Select occasion...</option><option>Birthday</option><option>Christmas</option><option>Anniversary</option><option>Valentine's Day</option><option>Mother's Day</option><option>Father's Day</option><option>Graduation</option><option>Wedding</option><option>Just Because</option></select>
+        </div>
+        <div class="form-group"><label>Personality Traits</label><input type="text" id="personality" placeholder="e.g. creative, adventurous, introverted"/></div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-label">💰 Budget</div>
+      <div class="slider-row"><input type="range" id="budget" min="5" max="500" value="50" step="5" oninput="updateBudget(this.value)"/><span class="budget-display" id="budgetDisplay">$50</span></div>
+      <div class="divider"></div>
+      <div class="section-label">🎯 Interests & Hobbies</div>
+      <div class="form-group full"><label>Select All That Apply</label>
+        <div class="interests-grid" id="interestTags">
+          <span class="interest-tag" data-key="sports" onclick="toggleTag(this)">🏃 Sports</span>
+          <span class="interest-tag" data-key="gaming" onclick="toggleTag(this)">🎮 Gaming</span>
+          <span class="interest-tag" data-key="fashion" onclick="toggleTag(this)">👗 Fashion</span>
+          <span class="interest-tag" data-key="music" onclick="toggleTag(this)">🎵 Music</span>
+          <span class="interest-tag" data-key="reading" onclick="toggleTag(this)">📚 Reading</span>
+          <span class="interest-tag" data-key="cooking" onclick="toggleTag(this)">🍳 Cooking</span>
+          <span class="interest-tag" data-key="travel" onclick="toggleTag(this)">✈️ Travel</span>
+          <span class="interest-tag" data-key="art" onclick="toggleTag(this)">🎨 Art</span>
+          <span class="interest-tag" data-key="outdoors" onclick="toggleTag(this)">🌿 Outdoors</span>
+          <span class="interest-tag" data-key="tech" onclick="toggleTag(this)">💻 Tech</span>
+          <span class="interest-tag" data-key="fitness" onclick="toggleTag(this)">💪 Fitness</span>
+          <span class="interest-tag" data-key="movies" onclick="toggleTag(this)">🎬 Movies</span>
+          <span class="interest-tag" data-key="photography" onclick="toggleTag(this)">📷 Photography</span>
+          <span class="interest-tag" data-key="wellness" onclick="toggleTag(this)">🧘 Wellness</span>
+          <span class="interest-tag" data-key="pets" onclick="toggleTag(this)">🐾 Pets</span>
+          <span class="interest-tag" data-key="gardening" onclick="toggleTag(this)">🌱 Gardening</span>
+          <span class="interest-tag" data-key="coffee" onclick="toggleTag(this)">☕ Coffee</span>
+          <span class="interest-tag" data-key="wine" onclick="toggleTag(this)">🍷 Food & Drink</span>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="form-group full"><label>Describe Their Hobbies</label><textarea id="hobbies" placeholder="e.g. loves hiking on weekends, building mechanical keyboards, trying new restaurants..."></textarea></div>
+        <div class="form-group full"><label>Already Owns / Things to Avoid</label><textarea id="avoid" placeholder="e.g. already has AirPods, doesn't drink alcohol..."></textarea></div>
+      </div>
+      <div class="btn-actions">
+        <button class="btn btn-primary" onclick="generateGifts(false)">✨ Find Gift Ideas</button>
+        <button class="btn btn-surprise" onclick="generateGifts(true)">🎲 Surprise Me!</button>
+        <button class="btn btn-secondary" onclick="saveProfile()">💾 Save Profile</button>
+        <button class="btn btn-secondary" onclick="clearForm()">↺ Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULTS PAGE ── -->
+  <div class="page" id="page-results">
+    <div class="results-header">
+      <div>
+        <div class="results-title" id="resultsTitle">🎁 Gift Ideas</div>
+        <div class="results-sub" id="resultsSub"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('form')">← Edit</button>
+        <button class="btn btn-secondary btn-sm" onclick="showPage('wishlist')">❤️ View Wishlist</button>
+        <button class="btn btn-surprise btn-sm" onclick="generateGifts(true)">🎲 Surprise</button>
+        <button class="btn btn-primary btn-sm" onclick="generateGifts(false)">🔄 Regenerate</button>
+      </div>
+    </div>
+    <div id="resultsContent"></div>
+  </div>
+
+  <!-- ── WISHLIST PAGE ── -->
+  <div class="page" id="page-wishlist">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="page-title">❤️ My Wishlist</div>
+        <div class="page-sub">All your saved gift ideas in one place — track, prioritize, and share.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openShareModal()">🔗 Share Wishlist</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportWishlist()">📥 Export</button>
+        <button class="btn btn-secondary btn-sm" onclick="clearWishlist()" style="color:var(--red)">🗑 Clear All</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="wishlist-stats" id="wlStats"></div>
+
+    <!-- TOOLBAR -->
+    <div class="wishlist-toolbar">
+      <input class="wishlist-search" type="text" placeholder="🔍 Search gifts..." oninput="renderWishlist()" id="wlSearch"/>
+      <button class="wishlist-filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="wishlist-filter-btn" onclick="setFilter('pending',this)">⏳ Pending</button>
+      <button class="wishlist-filter-btn" onclick="setFilter('purchased',this)">✅ Purchased</button>
+      <button class="wishlist-filter-btn" onclick="setFilter('high',this)">🔴 High Priority</button>
+      <select class="wishlist-sort" onchange="renderWishlist()" id="wlSort">
+        <option value="date">Sort: Date Added</option>
+        <option value="price-asc">Sort: Price Low→High</option>
+        <option value="price-desc">Sort: Price High→Low</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="name">Sort: A–Z</option>
+      </select>
+    </div>
+
+    <div id="wishlistContent"></div>
+
+    <!-- ADD CUSTOM GIFT -->
+    <div style="margin-top:24px;">
+      <div class="section-label">✏️ Add a Custom Gift</div>
+      <div class="add-custom-card" onclick="toggleCustomForm()" id="customCardToggle">
+        <div style="font-size:32px;margin-bottom:8px;">＋</div>
+        <div style="font-size:15px;font-weight:700;">Add Your Own Gift Idea</div>
+        <div style="font-size:13px;margin-top:4px;">Don't see what you want? Add it manually.</div>
+      </div>
+      <div class="custom-form" id="customForm">
+        <div class="form-grid">
+          <div class="form-group"><label>Gift Name *</label><input type="text" id="customName" placeholder="e.g. Personalized Leather Wallet"/></div>
+          <div class="form-group"><label>Price / Budget</label><input type="text" id="customPrice" placeholder="e.g. $40–$60"/></div>
+          <div class="form-group"><label>Emoji</label><input type="text" id="customEmoji" placeholder="🎁" maxlength="2"/></div>
+          <div class="form-group"><label>For Who? (optional)</label><input type="text" id="customFor" placeholder="e.g. Dad's Birthday"/></div>
+          <div class="form-group full"><label>Why it's a great gift</label><textarea id="customReason" placeholder="Describe why this gift is perfect..."></textarea></div>
+          <div class="form-group full"><label>Priority</label>
+            <select id="customPriority"><option value="med">⚡ Medium</option><option value="high">🔴 High</option><option value="low">🟢 Low</option></select>
+          </div>
+        </div>
+        <div class="btn-actions">
+          <button class="btn btn-primary" onclick="addCustomGift()">➕ Add to Wishlist</button>
+          <button class="btn btn-secondary" onclick="toggleCustomForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROFILES PAGE ── -->
+  <div class="page" id="page-profiles">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="page-title">Saved Profiles 👥</div>
+        <div class="page-sub">Reload a person's info and generate fresh ideas instantly.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showPage('form')">+ New Profile</button>
+    </div>
+    <div id="profilesGrid"></div>
+  </div>
+
+</main>
+
+<script>
+// ─── GIFT DATABASE ─────────────────────────────────────────────────────────────
+const GIFTS=[
+  {name:"Wireless Earbuds",emoji:"🎧",reason:"Perfect for music lovers and people always on the go.",priceMin:25,priceMax:150,tags:["tech","music","fitness","sports"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Sibling","Partner / Significant Other"],minAge:13,maxAge:50},
+  {name:"Smart Watch",emoji:"⌚",reason:"Combines fitness tracking with smart notifications — great for active tech fans.",priceMin:80,priceMax:300,tags:["tech","fitness","sports"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Parent"],minAge:18,maxAge:55},
+  {name:"Portable Charger",emoji:"🔋",reason:"A thoughtful, practical gift for anyone always out and about.",priceMin:15,priceMax:60,tags:["tech","travel"],occasions:["Birthday","Christmas","Graduation","Just Because"],relationships:["Friend","Coworker","Sibling"],minAge:15,maxAge:60},
+  {name:"Mechanical Keyboard",emoji:"⌨️",reason:"A dream gift for tech enthusiasts and gamers who love a satisfying typing experience.",priceMin:50,priceMax:200,tags:["tech","gaming"],occasions:["Birthday","Christmas"],relationships:["Friend","Sibling","Partner / Significant Other"],minAge:16,maxAge:45},
+  {name:"Smart LED Light Strip",emoji:"💡",reason:"Instantly upgrades any room with customizable ambient lighting.",priceMin:15,priceMax:50,tags:["tech","gaming","art"],occasions:["Birthday","Christmas"],relationships:["Friend","Sibling","Child"],minAge:13,maxAge:35},
+  {name:"Kindle E-Reader",emoji:"📖",reason:"An avid reader's best friend — thousands of books in one slim device.",priceMin:80,priceMax:140,tags:["reading","tech","travel"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Parent","Partner / Significant Other","Grandparent"],minAge:14,maxAge:80},
+  {name:"Noise-Cancelling Headphones",emoji:"🎧",reason:"Ideal for music lovers, frequent travelers, or anyone needing focus and quiet.",priceMin:60,priceMax:350,tags:["music","tech","travel"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:16,maxAge:60},
+  {name:"Wireless Charging Pad",emoji:"⚡",reason:"A sleek, clutter-free way to charge all their devices.",priceMin:15,priceMax:45,tags:["tech"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Coworker","Sibling","Partner / Significant Other"],minAge:16,maxAge:60},
+  {name:"Gaming Gift Card",emoji:"🎮",reason:"Lets them pick exactly what they want from their favorite platform.",priceMin:10,priceMax:100,tags:["gaming"],occasions:["Birthday","Christmas"],relationships:["Friend","Sibling","Child"],minAge:10,maxAge:35},
+  {name:"Gaming Mouse",emoji:"🖱️",reason:"A precision gaming mouse makes a huge difference for any PC gamer.",priceMin:30,priceMax:100,tags:["gaming","tech"],occasions:["Birthday","Christmas"],relationships:["Friend","Sibling","Partner / Significant Other"],minAge:13,maxAge:40},
+  {name:"Board Game Bundle",emoji:"🎲",reason:"Perfect for someone who loves game nights with friends and family.",priceMin:20,priceMax:80,tags:["gaming"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Sibling","Partner / Significant Other","Child"],minAge:8,maxAge:60},
+  {name:"Resistance Bands Set",emoji:"💪",reason:"Versatile and portable fitness gear for home workouts or the gym.",priceMin:15,priceMax:40,tags:["fitness","sports","wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:16,maxAge:65},
+  {name:"Foam Roller",emoji:"🧴",reason:"A recovery essential for anyone who works out, runs, or plays sports.",priceMin:15,priceMax:45,tags:["fitness","sports","wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent"],minAge:18,maxAge:65},
+  {name:"Insulated Water Bottle",emoji:"💧",reason:"Keeps drinks cold or hot all day — ideal for athletes and outdoor adventurers.",priceMin:20,priceMax:50,tags:["sports","fitness","outdoors","travel"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Coworker","Sibling","Parent"],minAge:10,maxAge:70},
+  {name:"Yoga Mat",emoji:"🧘",reason:"A must-have for anyone into yoga, pilates, or stretching.",priceMin:25,priceMax:90,tags:["wellness","fitness","sports"],occasions:["Birthday","Christmas"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:16,maxAge:65},
+  {name:"Jump Rope",emoji:"🪢",reason:"A surprisingly fun and effective cardio tool for fitness enthusiasts.",priceMin:10,priceMax:35,tags:["fitness","sports"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Sibling","Child"],minAge:8,maxAge:50},
+  {name:"Hiking Backpack",emoji:"🎒",reason:"A durable pack built for trails — any outdoor adventurer will love it.",priceMin:40,priceMax:150,tags:["outdoors","travel","sports"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:16,maxAge:60},
+  {name:"Camping Lantern",emoji:"🏕️",reason:"Essential gear for campers and hikers who love nights outdoors.",priceMin:15,priceMax:55,tags:["outdoors"],occasions:["Birthday","Christmas"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:14,maxAge:65},
+  {name:"Travel Packing Cubes",emoji:"🧳",reason:"A game-changer for frequent travelers — keeps bags organized.",priceMin:15,priceMax:40,tags:["travel"],occasions:["Birthday","Christmas","Graduation","Just Because"],relationships:["Friend","Coworker","Partner / Significant Other"],minAge:18,maxAge:65},
+  {name:"Scratch-Off World Map",emoji:"🗺️",reason:"Lets travel lovers track every country they've visited on their wall.",priceMin:20,priceMax:50,tags:["travel","art"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:18,maxAge:60},
+  {name:"National Parks Pass",emoji:"🏞️",reason:"Unlimited access to all US National Parks for a full year.",priceMin:80,priceMax:80,tags:["outdoors","travel"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Parent"],minAge:18,maxAge:75},
+  {name:"Vinyl Record",emoji:"🎵",reason:"A timeless gift for any music lover with a record player.",priceMin:15,priceMax:35,tags:["music"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Sibling","Parent"],minAge:16,maxAge:70},
+  {name:"Portable Bluetooth Speaker",emoji:"🔊",reason:"Great for music lovers at home, outdoors, or on the go.",priceMin:25,priceMax:120,tags:["music","outdoors","travel"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Sibling","Partner / Significant Other"],minAge:14,maxAge:55},
+  {name:"Concert Ticket Experience",emoji:"🎤",reason:"An unforgettable live music experience — better than any physical gift.",priceMin:40,priceMax:200,tags:["music"],occasions:["Birthday","Anniversary","Valentine's Day","Just Because"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:16,maxAge:60},
+  {name:"Guitar Lessons Subscription",emoji:"🎸",reason:"A gift for anyone who wants to learn or improve their guitar skills.",priceMin:30,priceMax:100,tags:["music"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Child","Sibling"],minAge:10,maxAge:60},
+  {name:"Gourmet Spice Set",emoji:"🌶️",reason:"Elevates any home cook's spice collection with unique flavors.",priceMin:20,priceMax:60,tags:["cooking","wine"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Parent","Partner / Significant Other","Coworker"],minAge:20,maxAge:75},
+  {name:"Cast Iron Skillet",emoji:"🍳",reason:"A kitchen heirloom that gets better with every use.",priceMin:30,priceMax:80,tags:["cooking"],occasions:["Birthday","Christmas","Wedding"],relationships:["Friend","Parent","Partner / Significant Other"],minAge:20,maxAge:70},
+  {name:"Specialty Cookbook",emoji:"📗",reason:"A beautiful cookbook on their favorite cuisine — thoughtful and inspiring.",priceMin:20,priceMax:50,tags:["cooking","reading"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Parent","Partner / Significant Other","Grandparent"],minAge:18,maxAge:80},
+  {name:"Meal Kit Subscription",emoji:"🥗",reason:"Exciting new recipes delivered to their door — perfect for food lovers.",priceMin:40,priceMax:120,tags:["cooking","wine"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:20,maxAge:65},
+  {name:"Coffee Subscription Box",emoji:"☕",reason:"Fresh, single-origin beans from around the world delivered monthly.",priceMin:20,priceMax:60,tags:["coffee"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Coworker","Partner / Significant Other","Parent"],minAge:18,maxAge:70},
+  {name:"Pour-Over Coffee Set",emoji:"☕",reason:"A sleek pour-over kit for the coffee enthusiast who loves the craft.",priceMin:25,priceMax:70,tags:["coffee"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Coworker","Partner / Significant Other"],minAge:18,maxAge:60},
+  {name:"Wine Tasting Set",emoji:"🍷",reason:"A curated selection of wines — perfect for someone who loves to sip and explore.",priceMin:30,priceMax:100,tags:["wine"],occasions:["Birthday","Christmas","Anniversary","Valentine's Day"],relationships:["Friend","Partner / Significant Other","Parent","Boss"],minAge:21,maxAge:70},
+  {name:"Sketchbook + Pens Set",emoji:"🎨",reason:"A premium set any artist or doodler will reach for every day.",priceMin:20,priceMax:60,tags:["art"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Sibling","Partner / Significant Other","Child"],minAge:12,maxAge:60},
+  {name:"Watercolor Paint Set",emoji:"🖌️",reason:"Beautiful, high-quality watercolors for the artist in your life.",priceMin:20,priceMax:80,tags:["art"],occasions:["Birthday","Christmas"],relationships:["Friend","Sibling","Partner / Significant Other","Child"],minAge:10,maxAge:60},
+  {name:"Custom Portrait Commission",emoji:"🖼️",reason:"A one-of-a-kind commissioned artwork — deeply personal and unique.",priceMin:30,priceMax:150,tags:["art"],occasions:["Birthday","Anniversary","Valentine's Day","Christmas"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:16,maxAge:80},
+  {name:"DIY Craft Kit",emoji:"✂️",reason:"A hands-on kit — candle making, macramé, or resin art for the creative.",priceMin:20,priceMax:55,tags:["art"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Sibling","Partner / Significant Other","Child"],minAge:12,maxAge:55},
+  {name:"Bestseller Book Set",emoji:"📚",reason:"A curated set of top-rated books in their favorite genre.",priceMin:20,priceMax:60,tags:["reading"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Partner / Significant Other","Parent","Grandparent"],minAge:16,maxAge:80},
+  {name:"Audible Subscription",emoji:"🎙️",reason:"Lets them enjoy books hands-free during commutes, workouts, or chores.",priceMin:30,priceMax:45,tags:["reading","music"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Parent","Partner / Significant Other","Coworker"],minAge:18,maxAge:75},
+  {name:"Perfume / Cologne",emoji:"🌸",reason:"A luxurious personal fragrance — indulgent and memorable.",priceMin:30,priceMax:150,tags:["fashion","wellness"],occasions:["Birthday","Christmas","Valentine's Day","Anniversary"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:16,maxAge:70},
+  {name:"Minimalist Jewelry Set",emoji:"💍",reason:"Simple, elegant jewelry that goes with everything.",priceMin:20,priceMax:100,tags:["fashion"],occasions:["Birthday","Christmas","Valentine's Day","Anniversary","Mother's Day"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:16,maxAge:75},
+  {name:"Luxury Skincare Set",emoji:"🧴",reason:"A pampering skincare set for anyone who loves self-care.",priceMin:25,priceMax:100,tags:["fashion","wellness"],occasions:["Birthday","Christmas","Mother's Day","Valentine's Day"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:18,maxAge:70},
+  {name:"Cozy Hoodie",emoji:"👕",reason:"Everyone loves a great hoodie — warm, comfortable, always stylish.",priceMin:25,priceMax:80,tags:["fashion","sports","outdoors"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Sibling","Partner / Significant Other","Child"],minAge:10,maxAge:55},
+  {name:"Aromatherapy Diffuser",emoji:"🕯️",reason:"Creates a calming atmosphere at home — loved by wellness enthusiasts.",priceMin:20,priceMax:60,tags:["wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:18,maxAge:70},
+  {name:"Weighted Blanket",emoji:"🛋️",reason:"Scientifically shown to improve sleep and reduce anxiety.",priceMin:40,priceMax:120,tags:["wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:16,maxAge:70},
+  {name:"Spa Day Gift Card",emoji:"💆",reason:"A relaxing spa experience for someone who deserves to unwind.",priceMin:50,priceMax:200,tags:["wellness","fitness"],occasions:["Birthday","Mother's Day","Valentine's Day","Anniversary"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:18,maxAge:75},
+  {name:"Bath Bomb Gift Set",emoji:"🛁",reason:"A luxurious and relaxing treat — colorful, fun, always well-received.",priceMin:15,priceMax:45,tags:["wellness"],occasions:["Birthday","Christmas","Just Because","Valentine's Day","Mother's Day"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:16,maxAge:65},
+  {name:"Meditation App Subscription",emoji:"🧘",reason:"Guided meditation — a meaningful gift for mental well-being.",priceMin:10,priceMax:70,tags:["wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Coworker"],minAge:18,maxAge:70},
+  {name:"Polaroid Camera",emoji:"📸",reason:"Instantly prints fun physical photos — nostalgic and creative.",priceMin:60,priceMax:120,tags:["photography","art"],occasions:["Birthday","Christmas","Graduation"],relationships:["Friend","Partner / Significant Other","Sibling","Child"],minAge:12,maxAge:45},
+  {name:"Custom Photo Book",emoji:"📷",reason:"A beautifully printed photo book of shared memories — treasured forever.",priceMin:25,priceMax:80,tags:["photography","art"],occasions:["Birthday","Anniversary","Christmas","Graduation","Wedding"],relationships:["Partner / Significant Other","Parent","Friend","Sibling","Grandparent"],minAge:18,maxAge:80},
+  {name:"Personalized Pet Portrait",emoji:"🐾",reason:"A custom illustrated portrait of their beloved pet.",priceMin:25,priceMax:100,tags:["pets","art"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:18,maxAge:70},
+  {name:"Luxury Pet Toy Bundle",emoji:"🐕",reason:"A fun collection of toys for their furry best friend.",priceMin:20,priceMax:60,tags:["pets"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Sibling"],minAge:18,maxAge:70},
+  {name:"Succulent Collection",emoji:"🌵",reason:"Low-maintenance charming plants that brighten up any space.",priceMin:15,priceMax:50,tags:["gardening","wellness"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Parent","Coworker","Grandparent"],minAge:16,maxAge:80},
+  {name:"Herb Growing Kit",emoji:"🌿",reason:"A fun indoor garden kit — grow fresh herbs on their kitchen counter.",priceMin:20,priceMax:50,tags:["gardening","cooking"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Parent","Partner / Significant Other","Coworker"],minAge:18,maxAge:75},
+  {name:"Restaurant Gift Card",emoji:"🍽️",reason:"Treats them to a delicious meal out — flexible and always appreciated.",priceMin:25,priceMax:100,tags:["wine","cooking"],occasions:["Birthday","Anniversary","Valentine's Day","Just Because","Graduation"],relationships:["Friend","Partner / Significant Other","Parent","Coworker","Boss"],minAge:18,maxAge:80},
+  {name:"Streaming Service Gift Card",emoji:"🎬",reason:"A few months of their favorite streaming service — instant entertainment.",priceMin:15,priceMax:60,tags:["movies","music"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Sibling","Partner / Significant Other","Parent"],minAge:14,maxAge:70},
+  {name:"Escape Room Experience",emoji:"🔐",reason:"A thrilling group activity — perfect for puzzle lovers.",priceMin:25,priceMax:80,tags:["gaming","outdoors"],occasions:["Birthday","Just Because"],relationships:["Friend","Partner / Significant Other","Sibling"],minAge:14,maxAge:60},
+  {name:"Cooking Class Voucher",emoji:"👨‍🍳",reason:"A hands-on culinary experience — they'll learn new skills.",priceMin:40,priceMax:120,tags:["cooking"],occasions:["Birthday","Anniversary","Valentine's Day","Christmas"],relationships:["Friend","Partner / Significant Other","Parent"],minAge:18,maxAge:65},
+  {name:"Custom Star Map Print",emoji:"🌟",reason:"A print of the night sky on a meaningful date — romantic and personal.",priceMin:20,priceMax:60,tags:["art","travel"],occasions:["Birthday","Anniversary","Valentine's Day","Wedding"],relationships:["Partner / Significant Other","Friend","Sibling"],minAge:18,maxAge:70},
+  {name:"Personalized Name Necklace",emoji:"✨",reason:"A custom jewelry piece with their name or initials.",priceMin:20,priceMax:80,tags:["fashion"],occasions:["Birthday","Christmas","Valentine's Day","Anniversary","Mother's Day"],relationships:["Partner / Significant Other","Friend","Parent","Sibling"],minAge:16,maxAge:70},
+  {name:"Themed Subscription Box",emoji:"📦",reason:"A monthly surprise box tailored to their passion.",priceMin:20,priceMax:60,tags:["tech","gaming","wellness","coffee","wine","reading"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Partner / Significant Other","Sibling","Parent"],minAge:16,maxAge:65},
+  {name:"Customized Mug",emoji:"☕",reason:"A personalized mug with a photo, quote, or inside joke.",priceMin:10,priceMax:30,tags:["coffee","art"],occasions:["Birthday","Christmas","Just Because","Graduation"],relationships:["Friend","Coworker","Parent","Grandparent","Boss"],minAge:16,maxAge:80},
+  {name:"1000-Piece Puzzle",emoji:"🧩",reason:"A relaxing and rewarding activity for someone who loves to unplug.",priceMin:15,priceMax:40,tags:["gaming","art"],occasions:["Birthday","Christmas","Just Because"],relationships:["Friend","Parent","Grandparent","Partner / Significant Other","Sibling"],minAge:12,maxAge:80},
+  {name:"Engraved Cutting Board",emoji:"🪵",reason:"A personalized kitchen essential — great for home cooks.",priceMin:25,priceMax:70,tags:["cooking"],occasions:["Birthday","Christmas","Wedding","Graduation"],relationships:["Parent","Partner / Significant Other","Friend","Sibling"],minAge:20,maxAge:75},
+];
+
+// ─── STATE ─────────────────────────────────────────────────────────────────────
+let wishlist = JSON.parse(localStorage.getItem('giftWishlist') || '[]');
+let savedProfiles = JSON.parse(localStorage.getItem('giftProfiles') || '[]');
+let wlFilter = 'all';
+let lastData = {};
+
+function saveWishlist(){ localStorage.setItem('giftWishlist', JSON.stringify(wishlist)); updateBadge(); }
+function updateBadge(){
+  const b = document.getElementById('wishlistBadge');
+  if(b) b.textContent = wishlist.length;
+}
+
+// ─── WISHLIST CORE ──────────────────────────────────────────────────────────────
+function toggleWishlist(giftName, giftEmoji, giftReason, priceMin, priceMax, occasion, btnEl) {
+  const idx = wishlist.findIndex(w => w.name === giftName);
+  if(idx > -1) {
+    wishlist.splice(idx, 1);
+    if(btnEl){ btnEl.textContent='🤍'; btnEl.classList.remove('wishlisted'); btnEl.title='Save to Wishlist'; }
+    saveWishlist(); return;
+  }
+  wishlist.push({
+    id: Date.now() + Math.random(),
+    name: giftName, emoji: giftEmoji,
+    reason: giftReason,
+    priceMin, priceMax,
+    price: priceMin===priceMax ? `~$${priceMin}` : `$${priceMin}–$${priceMax}`,
+    occasion: occasion || '',
+    priority: 'med',
+    purchased: false,
+    note: '',
+    addedAt: new Date().toLocaleDateString(),
+    custom: false,
+  });
+  if(btnEl){ btnEl.textContent='❤️'; btnEl.classList.add('wishlisted'); btnEl.title='Remove from Wishlist'; }
+  saveWishlist();
+
+  // Flash toast
+  const t = document.createElement('div');
+  t.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--gradient);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;z-index:999;box-shadow:0 4px 20px rgba(192,57,43,.35);animation:fadeUp .3s ease';
+  t.textContent = `❤️ "${giftName}" added to Wishlist!`;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2500);
+}
+
+function isWishlisted(name){ return wishlist.some(w=>w.name===name); }
+
+function setFilter(f, el){
+  wlFilter = f;
+  document.querySelectorAll('.wishlist-filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderWishlist();
+}
+
+function renderWishlist(){
+  const search = (document.getElementById('wlSearch')?.value||'').toLowerCase();
+  const sort = document.getElementById('wlSort')?.value || 'date';
+  const priorityOrder = {high:0,med:1,low:2};
+
+  let items = [...wishlist].filter(w => {
+    if(wlFilter==='pending' && w.purchased) return false;
+    if(wlFilter==='purchased' && !w.purchased) return false;
+    if(wlFilter==='high' && w.priority!=='high') return false;
+    if(search && !w.name.toLowerCase().includes(search) && !w.reason.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  items.sort((a,b)=>{
+    if(sort==='price-asc') return a.priceMin - b.priceMin;
+    if(sort==='price-desc') return b.priceMax - a.priceMax;
+    if(sort==='priority') return priorityOrder[a.priority] - priorityOrder[b.priority];
+    if(sort==='name') return a.name.localeCompare(b.name);
+    return b.id - a.id;
+  });
+
+  // Stats
+  const total = wishlist.length;
+  const bought = wishlist.filter(w=>w.purchased).length;
+  const high = wishlist.filter(w=>w.priority==='high').length;
+  const totalSpend = wishlist.reduce((s,w)=>s+Math.round((w.priceMin+w.priceMax)/2),0);
+  document.getElementById('wlStats').innerHTML = `
+    <div class="wl-stat"><div class="wl-stat-val">${total}</div><div class="wl-stat-label">Total Gifts</div></div>
+    <div class="wl-stat"><div class="wl-stat-val">${bought}</div><div class="wl-stat-label">Purchased</div></div>
+    <div class="wl-stat"><div class="wl-stat-val">${total-bought}</div><div class="wl-stat-label">Still Needed</div></div>
+    <div class="wl-stat"><div class="wl-stat-val">$${totalSpend}</div><div class="wl-stat-label">Est. Total Cost</div></div>
+    <div class="wl-stat"><div class="wl-stat-val">${high}</div><div class="wl-stat-label">High Priority</div></div>
+  `;
+
+  if(!items.length){
+    document.getElementById('wishlistContent').innerHTML=`<div class="empty-state"><div style="font-size:56px;margin-bottom:16px">🤍</div><div style="font-size:18px;font-weight:800">${wishlist.length?'No results for this filter':'Your wishlist is empty'}</div><div style="margin-top:8px">${wishlist.length?'Try a different filter or search.':'Find gifts and click ❤️ to save them here.'}</div><br><button class="btn btn-primary" onclick="showPage(\'form\')">✨ Find Gifts</button></div>`;
+    return;
+  }
+
+  document.getElementById('wishlistContent').innerHTML = `<div class="wishlist-grid">${items.map(w=>{
+    const priBadge = w.priority==='high'?'<span class="wl-badge priority-high">🔴 High Priority</span>':w.priority==='low'?'<span class="wl-badge priority-low">🟢 Low Priority</span>':'<span class="wl-badge priority-med">⚡ Medium</span>';
+    const statusBadge = w.purchased?'<span class="wl-badge status-bought">✅ Purchased</span>':'<span class="wl-badge status-pending">⏳ Pending</span>';
+    const occasionBadge = w.occasion?`<span class="wl-badge occasion-tag">🎉 ${w.occasion}</span>`:'';
+    return `<div class="wl-item${w.purchased?' purchased':''}" id="wli-${w.id}">
+      <div class="wl-item-emoji">${w.emoji}</div>
+      <div class="wl-item-body">
+        <div class="wl-item-top">
+          <div class="wl-name">${w.name}${w.custom?' <span style="font-size:10px;color:var(--text3);font-weight:600">(custom)</span>':''}</div>
+          <div class="wl-price">${w.price}</div>
+        </div>
+        <div class="wl-reason">${w.reason}</div>
+        <div class="wl-meta">${priBadge}${statusBadge}${occasionBadge}<span style="font-size:11px;color:var(--text3);margin-left:4px">Added ${w.addedAt}</span></div>
+        ${w.note?`<div class="wl-note">"${w.note}"</div>`:''}
+        <div class="note-editor" id="ne-${w.id}">
+          <textarea id="nt-${w.id}" placeholder="Add a personal note...">${w.note||''}</textarea>
+          <div class="note-editor-actions">
+            <button class="btn btn-primary btn-sm" onclick="saveNote('${w.id}')">💾 Save Note</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleNote('${w.id}')">Cancel</button>
+          </div>
+        </div>
+        <div class="priority-picker" id="pp-${w.id}">
+          <span class="pri-opt${w.priority==='high'?' active':''}" onclick="setPriority('${w.id}','high')">🔴 High</span>
+          <span class="pri-opt${w.priority==='med'?' active':''}" onclick="setPriority('${w.id}','med')">⚡ Medium</span>
+          <span class="pri-opt${w.priority==='low'?' active':''}" onclick="setPriority('${w.id}','low')">🟢 Low</span>
+        </div>
+        <div class="wl-actions">
+          <button class="btn btn-sm ${w.purchased?'btn-secondary':'btn-primary'}" onclick="togglePurchased('${w.id}')">${w.purchased?'↩ Mark Unpurchased':'✅ Mark Purchased'}</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleNote('${w.id}')">📝 ${w.note?'Edit':'Add'} Note</button>
+          <button class="btn btn-secondary btn-sm" onclick="togglePriorityPicker('${w.id}')">🎯 Priority</button>
+          <a class="btn btn-secondary btn-sm" href="https://www.amazon.com/s?k=${encodeURIComponent(w.name)}" target="_blank" rel="noopener">🛒 Shop</a>
+          <button class="btn btn-secondary btn-sm" onclick="removeFromWishlist('${w.id}')" style="color:var(--red)">🗑 Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function togglePurchased(id){
+  const w=wishlist.find(x=>String(x.id)===String(id));if(!w)return;
+  w.purchased=!w.purchased;saveWishlist();renderWishlist();
+}
+function removeFromWishlist(id){
+  wishlist=wishlist.filter(x=>String(x.id)!==String(id));
+  saveWishlist();renderWishlist();
+  // Also update heart buttons if on results page
+  document.querySelectorAll('.heart-btn').forEach(b=>{
+    if(b.dataset.name && !isWishlisted(b.dataset.name)){b.textContent='🤍';b.classList.remove('wishlisted');}
+  });
+}
+function toggleNote(id){
+  document.getElementById('ne-'+id)?.classList.toggle('open');
+}
+function saveNote(id){
+  const w=wishlist.find(x=>String(x.id)===String(id));if(!w)return;
+  w.note=document.getElementById('nt-'+id)?.value||'';
+  saveWishlist();renderWishlist();
+}
+function togglePriorityPicker(id){
+  document.getElementById('pp-'+id)?.classList.toggle('open');
+}
+function setPriority(id,pri){
+  const w=wishlist.find(x=>String(x.id)===String(id));if(!w)return;
+  w.priority=pri;saveWishlist();renderWishlist();
+}
+function clearWishlist(){
+  if(!confirm('Clear your entire wishlist? This cannot be undone.'))return;
+  wishlist=[];saveWishlist();renderWishlist();
+}
+function addCustomGift(){
+  const name=document.getElementById('customName').value.trim();
+  if(!name){alert('Please enter a gift name.');return;}
+  wishlist.push({
+    id:Date.now()+Math.random(),
+    name,
+    emoji:document.getElementById('customEmoji').value.trim()||'🎁',
+    reason:document.getElementById('customReason').value.trim()||'A custom gift idea.',
+    price:document.getElementById('customPrice').value.trim()||'—',
+    priceMin:0,priceMax:0,
+    occasion:document.getElementById('customFor').value.trim()||'',
+    priority:document.getElementById('customPriority').value||'med',
+    purchased:false,note:'',
+    addedAt:new Date().toLocaleDateString(),
+    custom:true,
+  });
+  saveWishlist();renderWishlist();
+  ['customName','customPrice','customEmoji','customFor','customReason'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('customForm').classList.remove('open');
+  document.getElementById('customCardToggle').style.display='';
+}
+function toggleCustomForm(){
+  document.getElementById('customForm').classList.toggle('open');
+  const visible=document.getElementById('customForm').classList.contains('open');
+  document.getElementById('customCardToggle').style.display=visible?'none':'';
+}
+function openShareModal(){
+  const data=wishlist.map(w=>`${w.emoji} ${w.name} (${w.price})${w.purchased?' ✅':''}`).join('\n');
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(wishlist.map(w=>({n:w.name,e:w.emoji,p:w.price,r:w.reason}))))));
+  const url=window.location.href.split('?')[0]+'?wl='+encoded;
+  document.getElementById('shareLink').textContent=url;
+  document.getElementById('shareModal').classList.add('open');
+}
+function closeModal(){document.getElementById('shareModal').classList.remove('open');}
+function copyShareLink(){
+  const txt=document.getElementById('shareLink').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.querySelector('.modal .btn-primary');
+    btn.textContent='✅ Copied!';setTimeout(()=>btn.textContent='📋 Copy Link',2000);
+  });
+}
+function exportWishlist(){
+  const lines=['🎁 Gift It — My Wishlist','='.repeat(40),''];
+  wishlist.forEach((w,i)=>{
+    lines.push(`${i+1}. ${w.emoji} ${w.name}`);
+    lines.push(`   Price: ${w.price}`);
+    lines.push(`   Priority: ${w.priority.toUpperCase()}`);
+    lines.push(`   Status: ${w.purchased?'✅ Purchased':'⏳ Pending'}`);
+    if(w.occasion) lines.push(`   Occasion: ${w.occasion}`);
+    if(w.note) lines.push(`   Note: "${w.note}"`);
+    lines.push('');
+  });
+  const total=wishlist.reduce((s,w)=>s+Math.round((w.priceMin+w.priceMax)/2),0);
+  lines.push(`Est. Total: $${total}`);
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='gift-it-wishlist.txt';
+  a.click();
+}
+
+// ─── SCORING ENGINE ─────────────────────────────────────────────────────────────
+function scoreGift(gift,data,surprise){
+  if(surprise) return Math.random()*100;
+  let score=0;
+  const budget=parseInt(data.budget)||50, age=parseInt(data.age)||25;
+  if(gift.priceMax>budget*1.25) score-=60;
+  else if(gift.priceMax<=budget) score+=20; else score+=10;
+  if(age<gift.minAge||age>gift.maxAge) score-=40; else score+=10;
+  const interests=data.interests||[];
+  score+=interests.filter(i=>gift.tags.includes(i)).length*30;
+  if(data.occasion&&gift.occasions.includes(data.occasion)) score+=20;
+  if(data.relationship&&gift.relationships.includes(data.relationship)) score+=15;
+  const p=(data.personality||'').toLowerCase();
+  if(p.includes('creative')&&gift.tags.some(t=>['art','photography','music'].includes(t))) score+=15;
+  if((p.includes('active')||p.includes('athletic'))&&gift.tags.some(t=>['sports','fitness','outdoors'].includes(t))) score+=15;
+  if(p.includes('introvert')&&gift.tags.some(t=>['reading','wellness','art','gaming'].includes(t))) score+=10;
+  if(p.includes('tech')&&gift.tags.includes('tech')) score+=15;
+  if((p.includes('foodie')||p.includes('food'))&&gift.tags.some(t=>['cooking','wine','coffee'].includes(t))) score+=15;
+  if(p.includes('romantic')&&['Anniversary',"Valentine's Day"].some(o=>gift.occasions.includes(o))) score+=10;
+  const h=(data.hobbies||'').toLowerCase();
+  [
+    [['hik','camp','climb'],['outdoors']],[['cook','bak'],['cooking']],
+    [['game','gaming'],['gaming']],[['read','book'],['reading']],
+    [['run','jog'],['sports','fitness']],[['photo','camera'],['photography']],
+    [['garden','plant'],['gardening']],[['music','guitar','piano'],['music']],
+    [['travel','trip'],['travel']],[['coffee','espresso'],['coffee']],
+    [['yoga','meditat'],['wellness']],[['pet','dog','cat'],['pets']],
+    [['gym','lift','workout'],['fitness','sports']],[['art','draw','paint'],['art']],
+    [['tech','code'],['tech']],
+  ].forEach(([kws,gts])=>{if(kws.some(k=>h.includes(k))&&gts.some(t=>gift.tags.includes(t))) score+=20;});
+  const avoid=(data.avoid||'').toLowerCase();
+  if(avoid&&gift.name.toLowerCase().split(/\W+/).some(w=>w.length>3&&avoid.includes(w))) score-=80;
+  score+=Math.random()*8;
+  return score;
+}
+function priceLabel(g){return g.priceMin===g.priceMax?`~$${g.priceMin}`:`$${g.priceMin}–$${g.priceMax}`;}
+function getReasonText(gift,data){
+  const matched=(data.interests||[]).filter(i=>gift.tags.includes(i));
+  const parts=[];
+  if(matched.length>0) parts.push(`A great match for their love of ${matched.slice(0,2).join(' and ')}.`);
+  parts.push(gift.reason);
+  if((data.occasion==="Anniversary"||data.occasion==="Valentine's Day")&&gift.tags.some(t=>['wellness','fashion','art'].includes(t))) parts.push("Makes for a romantic and heartfelt gesture.");
+  if(data.occasion==="Graduation") parts.push("A thoughtful way to mark this big milestone.");
+  return parts.slice(0,2).join(' ');
+}
+
+// ─── APP FUNCTIONS ──────────────────────────────────────────────────────────────
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const idx={form:0,profiles:1,wishlist:2}[name];
+  if(idx!==undefined) document.querySelectorAll('.tab')[idx]?.classList.add('active');
+  if(name==='profiles') renderProfiles();
+  if(name==='wishlist') renderWishlist();
+}
+function updateBudget(v){document.getElementById('budgetDisplay').textContent='$'+v;}
+function toggleTag(el){el.classList.toggle('selected');}
+function getFormData(){
+  return{
+    name:document.getElementById('recipientName').value.trim(),
+    age:document.getElementById('age').value,
+    gender:document.getElementById('gender').value,
+    relationship:document.getElementById('relationship').value,
+    occasion:document.getElementById('occasion').value,
+    budget:document.getElementById('budget').value,
+    interests:Array.from(document.querySelectorAll('.interest-tag.selected')).map(t=>t.dataset.key),
+    hobbies:document.getElementById('hobbies').value.trim(),
+    personality:document.getElementById('personality').value.trim(),
+    avoid:document.getElementById('avoid').value.trim(),
+  };
+}
+function clearForm(){
+  ['recipientName','age','hobbies','personality','avoid'].forEach(id=>document.getElementById(id).value='');
+  ['gender','relationship','occasion'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('budget').value=50;updateBudget(50);
+  document.querySelectorAll('.interest-tag.selected').forEach(t=>t.classList.remove('selected'));
+}
+function saveProfile(){
+  const data=getFormData();
+  const savedName=data.name||(data.relationship?`My ${data.relationship}`:'Someone Special');
+  savedProfiles.push({id:Date.now(),...data,savedName,savedAt:new Date().toLocaleDateString()});
+  localStorage.setItem('giftProfiles',JSON.stringify(savedProfiles));
+  const btn=event.target;btn.textContent='✅ Saved!';
+  setTimeout(()=>btn.textContent='💾 Save Profile',2000);
+}
+function loadProfile(id){
+  const p=savedProfiles.find(x=>x.id===id);if(!p)return;
+  document.getElementById('recipientName').value=p.name||'';
+  document.getElementById('age').value=p.age||'';
+  document.getElementById('gender').value=p.gender||'';
+  document.getElementById('relationship').value=p.relationship||'';
+  document.getElementById('occasion').value=p.occasion||'';
+  document.getElementById('budget').value=p.budget||50;updateBudget(p.budget||50);
+  document.querySelectorAll('.interest-tag.selected').forEach(t=>t.classList.remove('selected'));
+  (p.interests||[]).forEach(k=>{const t=document.querySelector(`.interest-tag[data-key="${k}"]`);if(t)t.classList.add('selected');});
+  document.getElementById('hobbies').value=p.hobbies||'';
+  document.getElementById('personality').value=p.personality||'';
+  document.getElementById('avoid').value=p.avoid||'';
+  showPage('form');
+}
+function deleteProfile(id){
+  savedProfiles=savedProfiles.filter(x=>x.id!==id);
+  localStorage.setItem('giftProfiles',JSON.stringify(savedProfiles));
+  renderProfiles();
+}
+const avatars=['🧑','👩','👨','🧒','👧','👦','🧓','👴','👵','🙂','😊','🤩'];
+function renderProfiles(){
+  const grid=document.getElementById('profilesGrid');
+  if(!savedProfiles.length){grid.innerHTML=`<div class="empty-state"><div style="font-size:56px;margin-bottom:16px">👥</div><div style="font-size:18px;font-weight:800">No saved profiles yet</div><div style="margin-top:8px">Fill out the form and click 💾 Save Profile.</div></div>`;return;}
+  grid.innerHTML=`<div class="profiles-grid">${savedProfiles.map(p=>`<div class="profile-card"><div class="profile-avatar">${avatars[p.id%avatars.length]}</div><div class="profile-name">${p.savedName}</div><div class="profile-meta">${[p.age?p.age+' yrs':'',p.relationship,p.occasion].filter(Boolean).join(' · ')||'No details'}</div><div class="profile-meta" style="margin-top:3px;font-size:11px">Saved ${p.savedAt}</div><div class="profile-actions"><button class="btn btn-primary btn-sm" onclick="loadAndGenerate(${p.id})">🎁 Ideas</button><button class="btn btn-secondary btn-sm" onclick="loadProfile(${p.id})">✏️</button><button class="btn btn-secondary btn-sm" onclick="deleteProfile(${p.id})" style="color:var(--red)">🗑</button></div></div>`).join('')}</div>`;
+}
+function loadAndGenerate(id){loadProfile(id);setTimeout(()=>generateGifts(false),100);}
+
+function generateGifts(surprise=false){
+  const data=getFormData();lastData=data;
+  const budget=parseInt(data.budget)||50;
+  let scored=GIFTS.map(g=>({...g,score:scoreGift(g,data,surprise)}));
+  scored.sort((a,b)=>b.score-a.score);
+  let filtered=scored.filter(g=>g.priceMin<=budget*1.3);
+  if(filtered.length<6) filtered=scored;
+  const top=filtered.slice(0,8);
+  const maxScore=top[0]?.score||1;
+
+  document.getElementById('resultsTitle').textContent=`🎁 Gifts for ${data.name||(data.relationship||'Someone Special')}`;
+  document.getElementById('resultsSub').textContent=[data.occasion,data.age?`Age ${data.age}`:'',`Budget: $${data.budget}`].filter(Boolean).join(' · ');
+
+  document.getElementById('resultsContent').innerHTML=`<div class="gift-grid">${top.map((g,i)=>{
+    const pct=Math.round((g.score/maxScore)*100);
+    const reason=surprise?g.reason:getReasonText(g,data);
+    const inWl=isWishlisted(g.name);
+    return `<div class="gift-card" style="animation-delay:${i*.05}s">
+      <div class="gift-rank">#${i+1}</div>
+      <button class="heart-btn${inWl?' wishlisted':''}" data-name="${g.name}" title="${inWl?'Remove from Wishlist':'Save to Wishlist'}"
+        onclick="toggleWishlist('${g.name.replace(/'/g,"\\'")}','${g.emoji}','${reason.replace(/'/g,"\\'")}',${g.priceMin},${g.priceMax},'${data.occasion||''}',this)">
+        ${inWl?'❤️':'🤍'}
+      </button>
+      <div class="gift-emoji">${g.emoji}</div>
+      <div class="gift-name">${g.name}</div>
+      <div class="gift-reason">${reason}</div>
+      <div class="gift-tags">${g.tags.slice(0,3).map(t=>`<span class="gift-tag-pill">${t}</span>`).join('')}</div>
+      <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+      <div class="gift-footer">
+        <div class="gift-price">${priceLabel(g)}</div>
+        <a class="gift-buy" href="https://www.amazon.com/s?k=${encodeURIComponent(g.name)}" target="_blank" rel="noopener">🛒 Shop</a>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+
+  showPage('results');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+}
+
+// Init
+updateBadge();
+</script>
+</body>
+</html>
